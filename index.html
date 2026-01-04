@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Puzzle Quest – Star of Knowledge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="menuMusic" src="assets/audio/menu.mp3" loop></audio>
+<audio id="gameMusic" src="assets/audio/gameplay.mp3" loop></audio>
+<audio id="winSfx" src="assets/audio/win.mp3"></audio>
+<audio id="clickSfx" src="assets/audio/click.mp3"></audio>
+
+<!-- MAIN MENU -->
+<div id="menu">
+  <h1>⭐ Puzzle Quest</h1>
+  <p>The Star of Knowledge</p>
+  <button onclick="openLevelSelect()">Start Game</button>
+  <button onclick="openSettings()">Settings</button>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="hidden">
+  <h2>Settings</h2>
+
+  <label>
+    <input type="checkbox" id="musicToggle" checked>
+    Music
+  </label><br><br>
+
+  <label>
+    <input type="checkbox" id="sfxToggle" checked>
+    SFX
+  </label><br><br>
+
+  <button onclick="closeSettings()">⬅ Back</button>
+</div>
+
+<!-- LEVEL SELECT -->
+<div id="levelSelect" class="hidden">
+  <h2>Pilih Level</h2>
+  <div id="levels"></div>
+  <button onclick="backToMenu()">⬅ Menu</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="hidden">
+  <div class="top">
+    <span>⏱ <span id="time">180</span>s</span>
+    <span>⭐ Skor: <span id="score">0</span></span>
+  </div>
+
+  <div id="board"></div>
+
+  <div id="quizBox" class="hidden">
+    <p id="quizQuestion"></p>
+    <input type="number" id="quizAnswer">
+    <button onclick="submitQuiz()">OK</button>
+  </div>
+</div>
+
+</body>
+</html>
